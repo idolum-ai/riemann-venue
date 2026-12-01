@@ -6,13 +6,16 @@ critical exponent `σ = 1/2`, and the instruments that geometry turns out to
 need — including the first formalization of Kakutani's dichotomy for infinite
 product measures known to us in any proof assistant.
 
-**What this is not.** This repository does not prove the Riemann Hypothesis,
-does not claim to, and deliberately declines to state RH-strength theorems
-even as conjectural equivalences (see `RiemannVenue/Weil/Positivity.lean`,
-where the absence of a `weil_positivity_iff_RH` theorem is documented as a
-design decision). Every claim in this repository is either machine-checked,
-or explicitly labeled as computed / designed / open in the
-[status ledger](docs/status-ledger.md).
+**The current question:** Can we explain the sign of the completed Weil
+functional from its prime, Gamma, and pole terms, without using the location
+of the zeta zeros?
+
+- **Known externally:** the [verified RH theorem](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) implies nonnegativity. This repository does not prove or import RH.
+- **Proved in this checkout:** the place terms assemble to the zero sum on smooth compact tests, and `completedBoundarySmoothCorePositivity_of_RH` gives the implication from RH. The implication is checked here; its premise comes from elsewhere.
+- **Sought directly:** an arithmetic reason the prime subtraction cannot outweigh the other terms. The [one-prime pilot](notes/one-prime-balance.md) gives a paper proof for two narrow packets, not the general result.
+
+The [December afterword](essay/afterword-2026-12-01.md) makes the argument;
+the [research changelog](CHANGELOG.md) records why it changed.
 
 **Why a mathematician can skip the trust question.** Correctness here does
 not rest on trusting any author, human or artificial. The Lean 4 proofs are
@@ -30,7 +33,7 @@ This is the short reader's map. It is deliberately coarser than the
 |---|---|
 | **Proved in Lean** | The gcd kernel's finite positivity and infinite prime-torus spectral representation; both directions of Kakutani's dichotomy; the product-Poisson phase change exactly at `σ = 1/2`; the exact translated Hellinger boundary coefficient and absolutely convergent cosine finite part; the completed Weil explicit formula on the smooth compact core; independent assembly of its scalar place value from typed boundary channels; the primorial Rayleigh upper bound; and failure of the direct length-side limit. |
 | **Computed** | Reproducible finite spectra and Euler-shadow experiments; Hellinger-threshold and radial-derivative experiments; and large-window numerical evidence for the bottom spectral edge and reciprocal-edges law. Computation is evidence, not proof. |
-| **Open** | Positivity and no-leak mode semantics for the constructed completed boundary datum; the sharp bottom-edge corridor; and the mechanism and constant behind the reciprocal-edges law. In particular, RH is not proved here. |
+| **Open here** | A general place-side proof of positivity independent of zero locations; no-leak mode semantics; the sharp bottom-edge corridor; and the mechanism and constant behind the reciprocal-edges law. |
 
 ## Main results (machine-checked)
 
@@ -113,24 +116,20 @@ Gram positivity              normalizedGcdKernel_posSemidef, kappa_posSemidef
                              (lands exactly on primePowerSideTruncated)
   → completed Weil dist.     completedWeilExplicitFormulaOnSmoothCore_proved
   → boundary Cauchy value    completedBoundaryCauchyValueIdentified
-  → Weil positivity          LOCKED — stated as a Prop, fenced, not claimed
-                             (CompletedBoundarySmoothCorePositivity)
+  → Weil positivity          follows from external RH via the local implication;
+                             no general intrinsic proof here
 ```
 
 Every arrow through boundary-value identification is machine-checked. The
-critical-line-to-positivity direction is also proved; the converse
-positivity-to-real-spectrum implication is the remaining RH-strength gate.
-The current draft branch reduces that gate to explicit finite-window tail
-payments for translated and polynomial-corrected smooth tests; those payments
-remain open and are not consequences of zero counting alone.
-It yields the indexed open-strip critical-line statement; a separate
-zero-classification bridge to Mathlib's full `RiemannHypothesis` remains.
+historical separator project studied the converse: could positivity detect a
+hypothetical off-line zero? Its conditional estimates remain available. That
+is a different task from explaining why the place terms have the right sign.
 The [boundary proof surface](docs/boundary-proof-surface.md) separates stable
 endpoints, conditional compilers, exploratory workbenches, and open contracts.
 
 ## Open problems posed by this repository
 
-Precisely stated, numerically instrumented, and (to our knowledge) new:
+Two finite-kernel questions and the separate completed-functional question:
 
 1. **The bottom-edge corridor**: `−log λ_min(K_N) = (log N)^{1/2+o(1)}` is
    now derived (paper-math, claim-labeled), the two walls a corridor of
@@ -146,55 +145,11 @@ Precisely stated, numerically instrumented, and (to our knowledge) new:
    (`Kernels/LiouvilleConjugation.lean`) provides the underlying symmetry
    (Poisson reciprocity `P_a(0)·P_a(π) = 1`); the constant is its truncation
    deficit. See `notes/lambda-min-upper-design.md`.
-3. **The Boundary Positivity Problem** — the completed, renormalized
-   log-scale distribution and its positivity. RH-strength by Weil's
-   criterion; stated as a `Prop` shape and deliberately not attacked here
-   (`Venue/SpectralRecenter.lean`). The current boundary-weight excavation
-   is more local: the coefficient `1/2` in the half-balanced p-local
-   counterterm is proved from the translated Hellinger response, and its
-   cosine-atom residual is absolutely summable by an `O(p^{-3/2})` bound.
-   Its finite windows converge uniformly to a continuous even function that
-   vanishes at zero. The resulting bounded multiplier now acts continuously
-   on a named frequency-side `L1` test space, with finite windows converging
-   in dual operator norm. Finite symmetry-compatible off-axis
-   Fourier--Laplace interpolation is now proved inside the smooth compact real
-   core. The strict global gap against every non-target zeta zero and
-   completion of the stronger semantic boundary type remain open; the
-   smooth-core completed Weil identity is proved below, but
-   none of these finite-part results is Weil positivity. A common
-   finite-window scale family now derives both this
-   Hellinger value and the logarithmic prime-power flux, with an exact
-   centered first-harmonic compatibility law for the counterterm. The
-   Hellinger channel itself is now differentiable through its circle
-   integral: after subtracting the differentiated quadratic counterterm,
-   its critical log-scale residual is absolutely summable with rate
-   `O((log p)p^{-3/2})`. Identifying this finite Hellinger flux with the
-   Euler prime-power flux as a regular scalar observable is now formally
-   obstructed: the former starts quadratically in amplitude while the latter
-   has a nonzero linear term. The centered log density of the same Poisson
-   response supplies the Euler score exactly, and the paired energy/score
-   coefficient matrix is generically nonsingular. This points to a typed
-   multi-observable boundary jet rather than a scalar identification. That
-   jet is now constructed at finite windows, with both channel derivatives
-   proved, and the complete critical Hellinger prime sum differentiates
-   without exceptional primes. The matching archimedean score is derived as
-   `-(log pi)/2 + digamma(s/2)/2`, the logarithmic derivative of `Gamma_R`.
-   Compactly supported log tests now carry an eventually stable full
-   prime-power functional. On tests equipped with an integrable cosine
-   synthesis, the finite score projects exactly; the centered jet exposes one
-   forced vacuum counterterm and then stabilizes to that functional. The
-   Gamma boundary pairing and the distinct pole exponential-moment pairing
-   are also constructed. Every smooth compact test now has an exact canonical
-   Fourier/cosine lift, including the `2*pi` normalization. For the positive
-   self-convolution sector, the normalized squared-modulus density is
-   integrable and nonnegative and reconstructs the self-convolution exactly
-   by a proved Wiener--Khinchin identity. Its first absolute frequency moment
-   is also integrable. A Beta-integral/Cauchy argument proves the required
-   at-most-linear critical digamma bound, so every smooth compact
-   self-convolution now has an unconditional Gamma pairing. The completed
-   Weil identity and its independent assembly as finite/Gamma flux plus pole
-   trace are proved on the smooth compact core. Smooth-core positivity is the
-   remaining locked gate.
+3. **Intrinsic boundary positivity.** On a real smooth compact autocorrelation,
+   the completed functional is `pole + 2 × Gamma − prime powers`. The prime
+   weights come from divisibility; the sign on this entire test space is not
+   yet explained here without RH. See the [research program](docs/research-program.md)
+   for what the first restricted result does and does not tell us.
 
 ## Where to start
 
@@ -264,17 +219,15 @@ before fresh orbs can use them.
 - `docs/` — status ledger, glossary, research program, tour.
 - `exhibits/`, `artifacts/` — exhibit sheets and committed reproducibility
   artifacts for longer-running numerical notes.
-- `essay/` — pointer and claim-to-artifact map for the accompanying essay
-  (the essay text itself lives outside the repository).
+- `essay/` — the second-edition motion, its filing PDF, claim-to-artifact
+  map, and the dated afterword.
 
 ## Context: the essay
 
-This repository accompanies Daniel Rodriguez's essay *A Motion to Change
-Venue for the Riemann Hypothesis*, which argues that RH should be approached
-as a boundary-positivity problem for a completed log-scale distribution. The
-repository is the essay's evidentiary record: its unconditional claims are
-machine-checked here, its negative results too, and its open problems are
-posed with instruments attached. The essay is the motion; this is the docket.
+Daniel Rodriguez's [second-edition motion](essay/a-motion-to-change-venue.md)
+argued for approaching RH as a boundary-positivity problem. It is preserved
+as written. The [December afterword](essay/afterword-2026-12-01.md) asks what
+that geometry can explain now that the zero locations are known.
 
 > Cancellation does not know its sign until it is represented as length.
 

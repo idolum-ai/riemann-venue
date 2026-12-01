@@ -76,9 +76,15 @@ negative controls for completed-Xi, completed-zeta, and zero-index crossings.
 Import presence alone is not evidence because `RiemannVenue.Basic` exposes
 broad Mathlib declarations throughout the environment.
 
-## Open contracts
+## Scope after the November RH proof
 
-- `CompletedBoundarySmoothCorePositivity` is not proved unconditionally.
+The sign follows from external RH and `completedBoundarySmoothCorePositivity_of_RH`;
+this checkout has not imported that proof. The [one-prime pilot](../notes/one-prime-balance.md)
+uses only place data on a restricted test family. It is a paper result, not a Lean endpoint.
+
+## Open contracts in this checkout
+
+- `CompletedBoundarySmoothCorePositivity` has no unconditional Lean proof here.
 - `CompletedBoundaryPositivityDetectsRealSpectrum` is the hard Weil-criterion
   direction and remains open.
 - `CompletedOpenStripRH` has not been proved equivalent here to Mathlib's full
@@ -88,10 +94,10 @@ broad Mathlib declarations throughout the environment.
   semantic laws without asserting positivity.
 - Finite realizable Paley-Wiener interpolation is proved. The strict global
   non-target coefficient gap needed to turn it into completed-zero spectral
-  detection remains open in the active project described in
+  detection was the construction target of the historical project described in
   `notes/completed-weil-criterion-project.md`.
 
-## Positivity Project Draft
+## Historical separator project (not the direct sign argument)
 
 The follow-on draft proves the complex autocorrelation normalization
 

@@ -15,18 +15,19 @@ gcd(12, 18) / √(12 · 18)  =  6 / 14.7  ≈  0.41
 Do this for every pair of numbers up to N and you get a big table — a
 *kernel* — that encodes, in one number per pair, how much two integers share
 multiplicatively. This table is the repository's protagonist. It looks
-humble. It is not: the √ in the denominator places it exactly on the
-"critical line" that governs the deepest unsolved problem in mathematics,
-the Riemann Hypothesis.
+humble. The square root selects the exponent ½, at which the kernel's own
+prime-by-prime description changes character. That is a theorem about
+divisibility, not a proof about zeta zeros.
 
 ## The idea
 
-The accompanying essay argues a change of *venue*: instead of asking "where
-do the zeros of the zeta function sit?" (a question about locations), ask
-"in what geometry does the arithmetic of divisibility become *lengths and
-angles*?" — because in the right geometry, the things RH demands (a kind of
-positivity) stop being mysterious claims and become structural facts, the
-way "every squared length is nonnegative" is a structural fact.
+The [original essay](../essay/a-motion-to-change-venue.md) asked whether
+divisibility could turn cancellation into lengths and angles. Since then an
+[external proof](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+has established the location of the zeta zeros. Our checked implication says
+that their location makes a certain sum nonnegative. The harder question to
+explain is why the *same sum*, written using primes, a Gamma term, and a pole
+term, cannot be negative. None of those three pieces is a list of zeros.
 
 The repository is the essay's evidence locker. Its rule: every claim gets a
 label — *proved* (checked by a computer proof assistant, which verifies
@@ -84,13 +85,12 @@ tries to hold.
 
 ## What remains open — honestly
 
-Three problems this work poses but does not solve: the exact speed at which
-the kernel's weakest direction fades (the data suggest a strange law nobody
-has explained); a mysterious constant 0.389 tying the kernel's strongest and
-weakest directions together (the underlying symmetry is now proved; the
-constant is not); and, standing far behind everything, the Riemann
-Hypothesis itself — which this repository fences off, names precisely, and
-does not pretend to touch.
+The speed at which the kernel's weakest direction fades and the observed
+product near 0.389 tying its strongest and weakest directions together are
+still unexplained. The [new pilot](../notes/one-prime-balance.md) asks a
+different question: if only the prime 2 contributes, can we see what pays for
+it? For two sufficiently narrow packets the answer is yes, even when the
+packets have opposite signs. It does not explain the sign for all tests.
 
 ## Where to go next
 

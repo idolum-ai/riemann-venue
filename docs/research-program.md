@@ -1,10 +1,16 @@
 # Research program
 
-## Core question
+## Current question · December 2026
 
-Can selected pieces of the "change of venue" program be made finite, checkable, and honest enough to support the essay without pretending to prove RH?
+Can the sign of `pole + 2 × Gamma − prime powers` on smooth compact autocorrelations be derived from the places themselves? External RH gives the sign by our checked implication. That is a comparison, not an allowed input for the direct argument. The [afterword](../essay/afterword-2026-12-01.md) describes the distinction.
 
-## Working path
+The [first result](../notes/one-prime-balance.md) is a paper bound for arbitrary real smooth packets of width 1/32 separated by log 2. Only the first power of 2 contributes. The proof pays the prime charge, and a numerical control reverses the sign when the coefficient is increased. The bound also tolerates incorrect weights. The next decision is whether retaining the shared autocorrelation in the prime and Gamma estimates explains more than small support alone; adding primes or more certificate code is premature.
+
+Kakutani's dichotomy, the critical Poisson product and the gcd-kernel eigenvalue questions remain separate lines of work. None requires this pilot to generalize.
+
+## Historical working path (pre-November 2026)
+
+The following chronology preserves what “current” and “next” meant during the earlier excavation. The separator effort at its end addresses the converse implication, not today's direct sign question.
 
 1. Start with finite divisibility and Mobius inversion.
 2. Study the finite GCD kernel computationally.

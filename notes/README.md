@@ -2,6 +2,7 @@
 
 Focused prose notes. These are not formal proofs unless explicitly connected to Lean files and status-ledger entries.
 
+- [One prime, two packets](one-prime-balance.md) — current place-side pilot: a paper inequality, its reproducible sign-reversal check, and the limit of the explanation.
 - `formalization-findings.md` — interpretive findings from the formalization and computation effort: what making the claims checkable revealed that the prose alone did not. Updated as the record grows.
 - `boundary-type-excavation.md` — workbench ledger for the missing
   completed log-scale boundary type: its obligations, false routes, and
@@ -55,17 +56,17 @@ Focused prose notes. These are not formal proofs unless explicitly connected to 
   forward Wiener--Khinchin, critical-line spectrum implying positivity,
   coefficient-perturbation failure, and the remaining spectral-detection
   direction of Weil's criterion.
-- `completed-weil-criterion-project.md` — active-project architecture for the
+- `completed-weil-criterion-project.md` — historical separator project for the
   remaining spectral-detection direction: proved complex autocorrelation
   factorization, zero orbits, realizable Paley--Wiener separation,
   convolution-power amplification, uniform tail control, decision gates, and
   failure traps.
-- `completed-weil-positivity-progress.md` — current draft checkpoint: proved
+- `completed-weil-positivity-progress.md` — pre-pivot checkpoint: proved
   complex product, canonical zero orbits, exact finite-window separators,
   translated, polynomial, and bounded-leakage tail compilers, explicit
   regularization tradeoffs, and the remaining quantitative conditioning
   payment.
-- `weighted-strip-approximation-gate.md` — fixed-order continuation of the
+- `weighted-strip-approximation-gate.md` — historical fixed-order continuation of the
   positivity project: order-zero finite-value stability, order-two tail
   control, the target-preserving approximation contract, and its concrete
   construction choices.
