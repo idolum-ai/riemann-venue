@@ -1,0 +1,11 @@
+# Afterword to *A Motion to Change Venue* · December 1, 2026
+
+The [motion](a-motion-to-change-venue.md) asked the reader to trade a question about the location of zeros for one about the sign of an arithmetic expression. We now know the location by another route. For the smooth tests in this repository, that also answers the question about the sign: on the critical line each zero contributes a squared Fourier amplitude. The completed sum is nonnegative.
+
+What the motion got right was narrower than a prediction about the proof of RH. Divisibility gives an actual inner product. Its local response recovers the prime-power weights, down to their coefficients. Neither of those facts depends on where the zeros lie. What the motion did **not** establish is that the positivity of this inner product survives taking a logarithmic derivative and adding the Gamma and pole terms. The [formal RH proof](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) does not make that derivation for us. Nor is the Gram determinant in [Liu's account](https://arxiv.org/pdf/2611.38136#page=11) our gcd matrix.
+
+Read the formula from the places instead. The prime at 2 subtracts a known multiple of the overlap of a test with its translate by `log 2`. The pole and Gamma terms depend on the *same test*. What feature of the test and the coefficient keeps the subtraction affordable? This asks for an inequality, not a metaphor for one. An acceptable answer can use Fourier analysis of the test, but not RH, values sampled at zeta zeros, or a disguised appeal to the completed zero sum.
+
+In the [first pilot](../notes/one-prime-balance.md), two equal narrow packets attain the largest relative prime-2 overlap; giving them opposite signs reverses it. A lower bound for the remaining places pays the actual prime charge in both cases. It also pays a range of incorrect charges. That last fact limits the conclusion: we have explained positivity by localization on this family, not yet by a balance peculiar to arithmetic. That distinction, rather than a race to larger windows, is the reason to continue or stop.
+
+The old question remains legible in the original essay and its [filing PDF](motion.pdf). The [research changelog](../CHANGELOG.md) marks where it ceased to be the working question.
