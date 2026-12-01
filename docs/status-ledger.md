@@ -916,6 +916,9 @@ repository status. The compact proof/open-contract API map is
 - **Claim:** The completed value is nonnegative on the full smooth autocorrelation core.
   - **Status:** mathematical consequence of externally verified RH and the locally proved implication; the combined proof is not imported or built here. No general place-only proof here.
   - **Artifacts:** [verification record](https://math.mit.edu/~drew/shortgrh/), `RiemannVenue/Venue/BoundaryPositivityReconnaissance.lean` (`completedBoundarySmoothCorePositivity_of_RH`).
-- **Claim:** For two packets of width 1/32 separated by log 2, the canonical place value is at least a positive constant (about 0.1230) times their total squared norm. Equal translated packets saturate the prime charge.
+- **Claim:** For two packets of width 1/32 separated by log 2, the canonical place value on their autocorrelation is at least a positive constant (about 0.1230) times their total squared norm. Equal translated packets saturate the prime charge.
   - **Status:** derived (paper proof, no zero data); the example and perturbed-weight values are computed, not kernel-checked.
   - **Artifacts:** [derivation and results](../notes/one-prime-balance.md), [reproducer](../scripts/probe_one_prime_balance.py).
+- **Claim:** With the same separation and widths through 3/8, the place terms remain positive throughout explicit weight intervals. At 3/8 the interval [0.315, 0.493] is safe for all smooth real packets; fixed numerical tests reject zero and a 5% increase over the arithmetic weight.
+  - **Status:** computer-assisted all-test lower bounds (interval coefficients and exact integer residuals; not Lean). The signs of the perturbed witnesses and the outer interval endpoints are numerical evidence only.
+  - **Artifacts:** [derivation and side-by-side intervals](../notes/one-prime-widening.md), [inner checker](../scripts/check_one_prime_widening.py), [outer probe](../scripts/probe_one_prime_widening.py).
