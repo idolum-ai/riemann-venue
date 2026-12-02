@@ -2,6 +2,10 @@
 
 This records changes of question and evidence. The [status ledger](docs/status-ledger.md) records individual claims.
 
+## 2026-12-02 — Test the divisibility square against the completed value
+
+The [coefficient-matched square](notes/divisibility-square-comparison.md) exceeds the whole completed value on the certified width-3/8 witness. A positive square plus a nonnegative remainder cannot work with this choice. The note compares existing positivity proofs and isolates the interaction inequality a different divisor construction would have to explain.
+
 ## 2026-12-01 — Widen the packets without adding primes
 
 - The [four-width experiment](notes/one-prime-widening.md) separates weights certified for every test from weights surviving a finite search. At width 3/8, decreasing the arithmetic coefficient by 5% is provably safe; increasing it by 5% gives a numerical negative witness. This is evidence of sensitivity, and a proof against uniqueness on this support.
