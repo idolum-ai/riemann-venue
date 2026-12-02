@@ -4,7 +4,7 @@
 
 Can the sign of `pole + 2 × Gamma − prime powers` on smooth compact autocorrelations be derived from the places themselves? External RH gives the sign by our checked implication. That is a comparison, not an allowed input for the direct argument. The [afterword](../essay/afterword-2026-12-01.md) describes the distinction.
 
-The [first result](../notes/one-prime-balance.md) is a paper bound for arbitrary real smooth packets of width 1/32 separated by log 2. The [widening experiment](../notes/one-prime-widening.md) keeps just the first power of 2 and compares weights on the same tests. At width 3/8 a place-side bound covers every weight in [0.315, 0.493], while one numerical test turns negative at 105% of the arithmetic weight. This distinguishes some wrong coefficients but cannot single out the arithmetic one. The next check worth making is a rigorous negative witness at that nearby weight, before adding primes.
+The [first result](../notes/one-prime-balance.md) is a paper bound for arbitrary real smooth packets of width 1/32 separated by log 2. The [widening experiment](../notes/one-prime-widening.md) keeps just the first power of 2 and compares weights on the same tests. At width 3/8 a place-side bound covers every weight in [0.315, 0.493], while a [certified witness](../notes/one-prime-widening.md#a-certified-sign-change-on-the-same-test) turns negative at 105% of the arithmetic weight. This proves that some wrong coefficients fail, and also that positivity on this support cannot single out the arithmetic one.
 
 Kakutani's dichotomy, the critical Poisson product and the gcd-kernel eigenvalue questions remain separate lines of work. None requires this pilot to generalize.
 

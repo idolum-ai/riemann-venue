@@ -1,6 +1,6 @@
 # Widening the packets distinguishes some wrong weights, not the arithmetic weight alone
 
-At width $3/8$, the place terms certify positivity even if the arithmetic weight $c_2=(\log 2)/\sqrt{2}\approx0.490129$ is **decreased by 5%**. On the other side, a single smooth test goes from positive at $c_2$ to numerically negative when the weight is **increased by 5%**. Deleting the prime also fails numerically, on a different test. Thus the size and sign of the coefficient matter, but the sign of the form on this support cannot determine the coefficient. No RH, zero evaluation, or external compact-window bound is used.
+At width $3/8$, the place terms certify positivity for every test even if the arithmetic weight $c_2=(\log 2)/\sqrt{2}\approx0.490129$ is **decreased by 5%**. On the other side, a [fixed smooth test](#a-certified-sign-change-on-the-same-test) is positive at $c_2$ and provably negative when the weight is **increased by 5%**. Deleting the prime also fails numerically, on a different test. Thus the size and sign of the coefficient matter, but the sign of the form on this support cannot determine the coefficient. No RH, zero evaluation, or external compact-window bound is used.
 
 As in the [pilot](one-prime-balance.md), write $C(t)=\int h(x)h(x+t)\,dx$, $N=C(0)>0$, and $d=\log 2$. Allow **all** real smooth $h$ supported on $E_w=[0,w]\cup[d,d+w]$. In every row $w<d$ and $d+w<\log 3$: only $2^1$ contributes. We change its weight $c$, not the test, in $Q_c=P+G-2cC(d)$; $G$ includes the factor two in front of the Gamma pairing. At $3/8>d/2$ the *lag* regions overlap, but the *packets* remain disjoint.
 
@@ -47,11 +47,32 @@ With $M$ the positive definite *tested* matrix at $c_2$, solve $Jv=\mu Mv$. The 
 
 **Numerical controls.** At degree 24 doubling both cells per packet (384 to 768) and Fourier period (about 32 to 64) moves every crossing by less than $2\times10^{-7}$. At degree 12 the widest interval was $[0.230493,0.513746]$: shape truncation matters more than the observed grid drift. The probe checks Parseval mass, and recomputes the two endpoint lines at each width by direct time-domain autocorrelation and Simpson quadrature. These checks are not rigorous error bars for the outer column.
 
-From the repo root (`uv` installs the inner checker's pinned Arb binding in isolation; the outer probe uses the [repository requirements](../requirements.txt)):
+## A certified sign change on the same test
+
+**Result.** At $w=3/8$, one explicit real smooth $h$ satisfies $0.0200<Q_{c_2}(h)/N<0.0204$ and $-0.0044<Q_{21c_2/20}(h)/N<-0.0041$. The [standalone certificate](../scripts/check_one_prime_witness.py) bounds the continuous functional, not the sampled matrix. It uses Arb interval arithmetic; it is not a Lean proof.
+
+**Which test?** On the left packet put $z=2x/w-1$ and $f(x)=\exp(1-1/(1-z^2))\sum_{j=0}^{24} b_j L_j(z)$ for $|z|<1$, zero elsewhere. Here $L_j$ is the Legendre polynomial with $L_j(1)=1$, and the exact $b_j$ are `COEFF[j]` in the checker divided by $10^8$. Put $h(x)=f(x)+f(d+w-x)$.
+
+To recover the coefficients from the finest scan, normalize the entire upper-crossing eigenvector to unit Euclidean norm, then split it into two blocks. For each block $v$, solve $Rb=v/\sqrt{w/768}$ with $R$ from the sampled bump-times-Legendre QR. After a common sign choice and reflection of the second block, both recovered coefficient vectors differed from the stored decimals by less than $6\times10^{-9}$ per entry. The certificate allows independent changes of $10^{-8}$ per entry in either packet. Neither this provenance nor an assumption that the witness is optimal is needed for the proof.
+
+**What is integrated?** Let $S(t)$ be the sum of the two within-packet autocorrelations and $X(t)=\int f_L(x)f_R(x+t)\,dx$ the cross-correlation in local packet coordinates. Then $N=S(0)$, $C(d)=X(0)$ and, with $g,k,T$ as above,
+
+$$G=(g+2T(w))N+2\int_0^w k(t)(N-S(t))\,dt-2\int_{-w}^w k(d+t)X(t)\,dt.$$
+
+This is the energy identity with the self and cross pairs counted separately, including where the lag bands overlap. For the exact reflected witness, $P=2e^{-(d+w)/2}(\int h(x)e^{x/2}\,dx)^2$. Both weights use the same $P,G,N,C(d)$.
+
+**Where the error bounds come from.** Write $A_0=2$, $A_1=100$, $A_2=40000$. The checker encloses $|f|,|f'|,|f''|$ below these constants on 4096 panels; derivatives are in the physical $x$ coordinate. At the two flat endpoints it bounds $e^{1-1/q}/q^k$ by monotonicity for $q=1-z^2\le 4/4096$ and $0\le k\le4$, never dividing by zero.
+
+- At lag nodes spaced by $s=w/32768$, multiplying sample polynomials gives all trapezoidal correlation sums; reversing the sample order implements correlation rather than convolution. For each individual correlation the quadrature error is at most $ws^2(2A_0A_2+2A_1^2)/12$, by differentiating the product twice. Between nodes the linear interpolation error is at most $s^2 w A_1^2/8$: integrating by parts gives $|\int f_L(x)f_R''(x+t)dx|=|\int f_L'(x)f_R'(x+t)dx|\le w A_1^2$. The same bound applies to self pairs. The checker takes the hull of the endpoint enclosures plus these errors and multiplies it by the positive kernel mass $T(a)-T(b)$ on each lag cell $[a,b]$.
+- In the first self-lag cell, use $0\le N-S(t)\le w\|f'\|_{\infty,\max}^2t^2$ by the translation difference bound for both packets (use the larger of their derivative bounds). Since $k(t)=e^{t/2}/(2\sinh t)\le e^{s/2}/(2t)$, the entire contribution lies between zero and $e^{s/2}w\|f'\|_{\infty,\max}^2s^2/2$. The pole moment uses the trapezoid bound too: the second derivative of its two weighted packet integrands in sum is bounded by $2e^{(d+w)/2}(A_2+A_1+A_0/4)$.
+- To cover rounding of the witness itself, $|L_j|\le1$ gives a profile error $\epsilon=25\times10^{-8}$ and hence a pointwise product error $\epsilon(2A_0+\epsilon)$. Charge it over length $w$ per correlation and over $(2w)^2$ times the maximum pole kernel for $P$. For the first self-lag cell only, increase the derivative bound by $(2/w)(24^2+3)\epsilon$: Markov's polynomial inequality bounds the derivative of the polynomial error, and the bump has $z$-derivative bounded by $8/e<3$. These allowances do not require the rounded packets to be reflections.
+
+From the repo root (`uv` isolates the checkers' pinned dependencies; the numerical probe uses the [repository requirements](../requirements.txt)):
 
 ```sh
+uv run --script scripts/check_one_prime_witness.py
 OPENBLAS_NUM_THREADS=2 uv run --script scripts/check_one_prime_widening.py
 OPENBLAS_NUM_THREADS=2 python scripts/probe_one_prime_widening.py
 ```
 
-**Decision for [#30](https://github.com/idolum-ai/riemann-venue/issues/30).** Localization certifies a whole interval of incorrect coefficients, while the witnesses distinguish zero and a nearby upward perturbation. Before changing the prime support, the smallest useful follow-up is to certify the negative sign for **one fixed** $+5\%$ witness. That would turn the upper-side discrimination into a proof; it would not explain why divisibility selects exactly $c_2$.
+**Decision for [#30](https://github.com/idolum-ai/riemann-venue/issues/30).** The $+5\%$ perturbation is ruled out, not merely outside the inner bound. The $-5\%$ perturbation is proved safe for every test on this support. This proves discrimination without uniqueness. The zero-weight witness and the precise endpoints of the finite search remain numerical.

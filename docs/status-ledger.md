@@ -919,6 +919,6 @@ repository status. The compact proof/open-contract API map is
 - **Claim:** For two packets of width 1/32 separated by log 2, the canonical place value on their autocorrelation is at least a positive constant (about 0.1230) times their total squared norm. Equal translated packets saturate the prime charge.
   - **Status:** derived (paper proof, no zero data); the example and perturbed-weight values are computed, not kernel-checked.
   - **Artifacts:** [derivation and results](../notes/one-prime-balance.md), [reproducer](../scripts/probe_one_prime_balance.py).
-- **Claim:** With the same separation and widths through 3/8, the place terms remain positive throughout explicit weight intervals. At 3/8 the interval [0.315, 0.493] is safe for all smooth real packets; fixed numerical tests reject zero and a 5% increase over the arithmetic weight.
-  - **Status:** computer-assisted all-test lower bounds (interval coefficients and exact integer residuals; not Lean). The signs of the perturbed witnesses and the outer interval endpoints are numerical evidence only.
-  - **Artifacts:** [derivation and side-by-side intervals](../notes/one-prime-widening.md), [inner checker](../scripts/check_one_prime_widening.py), [outer probe](../scripts/probe_one_prime_widening.py).
+- **Claim:** At width 3/8 the interval [0.315, 0.493] is safe for all smooth real packet pairs separated by log 2; increasing the arithmetic weight by 5% makes the normalized score of one fixed smooth pair less than −0.0041.
+  - **Status:** computer-assisted all-test lower bounds and a certified negative witness (not Lean). The zero-weight witness and the finite search endpoints remain numerical evidence only.
+  - **Artifacts:** [derivation and side-by-side intervals](../notes/one-prime-widening.md), [inner checker](../scripts/check_one_prime_widening.py), [outer probe](../scripts/probe_one_prime_widening.py), [fixed-witness checker](../scripts/check_one_prime_witness.py).
