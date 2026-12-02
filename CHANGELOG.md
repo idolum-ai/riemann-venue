@@ -2,6 +2,11 @@
 
 This records changes of question and evidence. The [status ledger](docs/status-ledger.md) records individual claims.
 
+## 2026-12-01 — Widen the packets without adding primes
+
+- The [four-width experiment](notes/one-prime-widening.md) separates weights certified for every test from weights surviving a finite search. At width 3/8, decreasing the arithmetic coefficient by 5% is provably safe; increasing it by 5% gives a numerical negative witness. This is evidence of sensitivity, and a proof against uniqueness on this support.
+- **Follow-up:** the [fixed-witness certificate](notes/one-prime-widening.md#a-certified-sign-change-on-the-same-test) now proves that the same test scores above +0.0200 at the arithmetic weight and below −0.0041 at the 5% increase. Only this comparison has been upgraded, not the entire numerical search.
+
 ## 2026-12-01 — From locating the zeros to explaining a sign
 
 - **External result.** Alpöge and Claude released a formal proof of Mathlib's `RiemannHypothesis` on November 20. See the [Lean FRO/Mathlib statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) and [independent checks of Sernau's shorter editions](https://math.mit.edu/~drew/shortgrh/). [Liu's November 27 preprint](https://arxiv.org/abs/2611.38136) is a written reconstruction; the kernel checks are of the formal proofs, not the preprint.
