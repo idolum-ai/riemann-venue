@@ -6,6 +6,8 @@ Can the sign of `pole + 2 × Gamma − prime powers` on smooth compact autocorre
 
 The [first result](../notes/one-prime-balance.md) is a paper bound for arbitrary real smooth packets of width 1/32 separated by log 2. The [widening experiment](../notes/one-prime-widening.md) keeps just the first power of 2 and compares weights on the same tests. At width 3/8 a place-side bound covers every weight in [0.315, 0.493], while a [certified witness](../notes/one-prime-widening.md#a-certified-sign-change-on-the-same-test) turns negative at 105% of the arithmetic weight. This proves that some wrong coefficients fail, and also that positivity on this support cannot single out the arithmetic one.
 
+The [divisibility-square comparison](../notes/divisibility-square-comparison.md) rules out one explanation: the two-index gcd square, scaled to match the prime coefficient, leaves a negative remainder on that same test. Before adding primes, look for a divisor-based bound on the **interaction between the two packets** in terms of their standalone values. Short-support proofs already bound the completed form; reproducing that sign would not explain its relation to divisibility.
+
 Kakutani's dichotomy, the critical Poisson product and the gcd-kernel eigenvalue questions remain separate lines of work. None requires this pilot to generalize.
 
 ## Historical working path (pre-November 2026)

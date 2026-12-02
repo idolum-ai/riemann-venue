@@ -922,3 +922,6 @@ repository status. The compact proof/open-contract API map is
 - **Claim:** At width 3/8 the interval [0.315, 0.493] is safe for all smooth real packet pairs separated by log 2; increasing the arithmetic weight by 5% makes the normalized score of one fixed smooth pair less than −0.0041.
   - **Status:** computer-assisted all-test lower bounds and a certified negative witness (not Lean). The zero-weight witness and the finite search endpoints remain numerical evidence only.
   - **Artifacts:** [derivation and side-by-side intervals](../notes/one-prime-widening.md), [inner checker](../scripts/check_one_prime_widening.py), [outer probe](../scripts/probe_one_prime_widening.py), [fixed-witness checker](../scripts/check_one_prime_witness.py).
+- **Claim:** On that witness at the canonical weight, the signed gcd square on indices 1 and 2, scaled to reproduce the full prime term, exceeds the completed form by more than 0.1796 times the squared norm.
+  - **Status:** paper corollary of the fixed-witness certificate, not Lean. This rejects a nonnegative additive remainder for this square only.
+  - **Artifact:** [derivation, exact mixed-term inequality, and comparison with existing proofs](../notes/divisibility-square-comparison.md).
